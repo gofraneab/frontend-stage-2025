@@ -1,0 +1,25 @@
+.kanban-container {
+  display: flex;
+  gap: 16px;
+  padding: 20px;
+}
+
+.kanban-column {
+  background: white;
+  border-radius: 8px;
+  padding: 12px;
+  width: 300px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.initials {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: #6366F1;
+  color: white;
+  border-radius: 50%;
+  margin-right: 8px;
+}

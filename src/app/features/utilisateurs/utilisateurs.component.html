@@ -1,0 +1,23 @@
+<section class="max-w-5xl mx-auto mt-10">
+  <h2 class="text-3xl font-semibold text-indigo-700 mb-6">Liste des utilisateurs</h2>
+
+  <div *ngIf="loading" class="text-center text-gray-500">Chargement...</div>
+  <div *ngIf="error" class="text-red-500 text-center">{{ error }}</div>
+
+  <div class="grid gap-6 md:grid-cols-2">
+    <div *ngFor="let user of utilisateurs" class="p-6 border rounded shadow hover:shadow-lg transition relative">
+      <div class="absolute top-2 right-2 flex gap-2">
+        <button class="text-xs bg-yellow-100 text-yellow-700 px-2 py-1 rounded" (click)="ouvrirModalEdit(user)">Modifier</button>
+        <button class="text-xs bg-red-100 text-red-700 px-2 py-1 rounded" (click)="supprimerUtilisateur(user.id)">Supprimer</button>
+      </div>
+      <h3 class="text-xl font-bold mb-2">{{ user.nom }} {{ user.prenom }}</h3>
+      <p><span class="font-semibold">Email :</span> {{ user.email }}</p>
+      <p><span class="font-semibold">Rôle :</span> {{ user.role }}</p>
+      <div *ngIf="user.projets?.length">
+        <span class="font-semibold">Projets :</span>
+        <span *ngFor="let projet of user.projets" class="inline-block bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded mr-1 text-xs">{{ projet.nom }}</span>
+      </div>
+      <button class="mt-2 text-xs bg-indigo-100 text-indigo-700 px-2 py-1 rounded" (click)="ouvrirModalAssign(user)">Assigner à un projet</button>
+    </div>
+  </div>
+</section>

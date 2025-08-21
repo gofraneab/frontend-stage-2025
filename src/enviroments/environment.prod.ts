@@ -1,0 +1,5 @@
+// environment.prod.ts (production)
+export const environment = {
+  production: true,
+  apiUrl: 'http://backend:8081/api' // URL du backend dans Docker
+};

@@ -1,0 +1,25 @@
+/* Empêcher le zoom et le défilement horizontal */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Styles pour la sidebar */
+app-sidebar {
+  width: 16rem;
+  transition: transform 0.3s ease;
+  @apply shadow-lg bg-white;
+  
+  @media (max-width: 768px) {
+    width: 80vw;
+  }
+}
+
+/* Correction pour le contenu principal */
+main {
+  width: 100vw;
+  
+  &.md\:ml-64 {
+    width: calc(100vw - 16rem);
+  }
+}
